@@ -724,6 +724,8 @@
     .hero-terminal { width: 100%; max-width: 360px; }
     h1 { font-size: 3.2rem; line-height: 1.1; }
     .hero-tag { font-size: 0.8rem; }
+    .hero-title { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 16px; }
+    .title-separator { display: none; }
     #about { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; }
     #skills, #certifications, #education, #contact { padding: 80px 24px; }
     .edu-grade-flex { flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -818,7 +820,8 @@
       <span class="line2">Murtaza Vakil</span>
     </h1>
     <p class="hero-title">
-      CS Student @ MIT-WPU &nbsp;·&nbsp;
+      <span>CS Student @ MIT-WPU</span>
+      <span class="title-separator">&nbsp;·&nbsp;</span>
       <span class="highlight">Aspiring Cloud & DevOps Engineer</span>
     </p>
     <p class="hero-desc">
