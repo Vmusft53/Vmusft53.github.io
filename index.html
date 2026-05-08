@@ -110,12 +110,16 @@
   /* ── HERO ── */
   #hero {
     min-height: 100vh;
-    display: flex; align-items: center;
+    display: flex;
+    align-items: center;
     padding: 120px 60px 80px;
+    gap: 80px;
     overflow: hidden;
   }
 
-  .hero-inner { max-width: 900px; }
+  .hero-inner {
+    flex: 1;
+  }
 
   .hero-tag {
     font-family: 'Space Mono', monospace;
@@ -206,16 +210,30 @@
   }
 
   /* Terminal box */
-  .terminal {
-    position: absolute; right: 60px; top: 50%;
-    transform: translateY(-42%);
-    width: 420px;
+  .terminal { display: none; }
+  .hero-terminal {
+    width: 360px;
+    height: 185px;
     background: var(--panel);
     border: 1px solid var(--border);
     font-family: 'Space Mono', monospace;
-    font-size: 0.75rem;
-    opacity: 0; animation: fadeLeft 0.9s 1.1s forwards;
-    box-shadow: 0 0 60px rgba(0,229,255,0.06), inset 0 1px 0 rgba(255,255,255,0.04);
+    font-size: 0.72rem;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(0,229,255,0.06);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .hero-terminal .terminal-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-terminal .terminal-body {
+    padding: 12px 14px;
+    line-height: 1.9;
+    overflow: hidden;
   }
   .terminal-bar {
     display: flex; align-items: center; gap: 8px;
@@ -267,14 +285,34 @@
   }
 
   .about-text {
-    font-size: 1rem; line-height: 1.8;
-    color: #8a9eb8; margin-top: 20px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 1.05rem;
   }
-  .about-text strong { color: var(--text); }
+  
+  .about-quote {
+    margin: 24px 0;
+    padding: 16px 20px;
+    border-left: 3px solid var(--cyan);
+    background: rgba(0, 229, 255, 0.03);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .about-quote .hindi {
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .about-quote .eng {
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
 
   .about-badges {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    margin-top: 32px;
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px;
   }
   .badge {
     font-family: 'Space Mono', monospace;
@@ -567,7 +605,7 @@
   footer {
     border-top: 1px solid var(--border);
     padding: 28px 60px;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: center;
     font-family: 'Space Mono', monospace;
     font-size: 0.65rem; color: var(--muted);
     letter-spacing: 0.06em; z-index: 1; position: relative;
@@ -592,12 +630,65 @@
   @keyframes blink {
     0%, 100% { opacity: 1; } 50% { opacity: 0; }
   }
+  @keyframes terminalFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
   @keyframes spin {
     to { transform: rotate(360deg); }
   }
   @keyframes pulse-glow {
     0%, 100% { box-shadow: 0 0 20px rgba(0,229,255,0.15); }
     50% { box-shadow: 0 0 40px rgba(0,229,255,0.3); }
+  }
+
+  /* ── HERO RIGHT / PROFILE PHOTO ── */
+  .hero-right {
+    flex: 0 0 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+
+  .hero-photo-frame {
+    position: relative;
+    width: 360px;
+  }
+
+  .hero-photo-frame::before,
+  .hero-photo-frame::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    border-color: var(--cyan);
+    border-style: solid;
+    z-index: 2;
+  }
+  .hero-photo-frame::before { top: -6px; left: -6px; border-width: 2px 0 0 2px; }
+  .hero-photo-frame::after  { bottom: -6px; right: -6px; border-width: 0 2px 2px 0; }
+
+  .hero-photo {
+    width: 360px;
+    height: 400px;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    border: 1px solid var(--cyan);
+    box-shadow: 0 0 40px rgba(0,229,255,0.2), 0 0 80px rgba(0,229,255,0.07);
+  }
+
+  .hero-photo-label {
+    position: absolute;
+    bottom: 14px; left: 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; color: var(--cyan);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: rgba(5,10,20,0.85);
+    padding: 4px 10px;
+    border: 1px solid rgba(0,229,255,0.25);
+    z-index: 3;
   }
 
   /* Gradient bg section */
@@ -619,12 +710,17 @@
   @media (max-width: 900px) {
     nav { padding: 16px 24px; }
     .nav-links { display: none; }
-    #hero { padding: 100px 24px 80px; }
-    .terminal { display: none; }
+    #hero { flex-direction: column; padding: 100px 24px 60px; gap: 40px; }
+    .hero-right { flex: none; width: 100%; align-items: center; }
+    .hero-photo-frame { width: 100%; max-width: 360px; }
+    .hero-photo { width: 100%; height: 320px; }
+    .hero-terminal { width: 100%; max-width: 360px; }
+    h1 { font-size: 3.2rem; line-height: 1.1; }
+    .hero-tag { font-size: 0.8rem; }
     #about { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; }
     #skills, #certifications, #education, #contact { padding: 80px 24px; }
-    footer { padding: 20px 24px; flex-direction: column; gap: 8px; }
-    .hero-stats { gap: 28px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
     .contact-links { flex-direction: column; align-items: center; }
   }
 
@@ -741,32 +837,69 @@
     </div>
   </div>
 
-  <!-- Terminal -->
-  <div class="terminal">
-    <div class="terminal-bar">
-      <div class="t-dot red"></div>
-      <div class="t-dot yellow"></div>
-      <div class="t-dot green"></div>
-      <span class="terminal-title">vmusft53 ~ bash</span>
+  <div class="hero-right">
+    <div class="hero-photo-frame">
+      <img src="photo.PNG" alt="Mustafa Murtaza Vakil" class="hero-photo" />
+      <span class="hero-photo-label">Mustafa M. Vakil</span>
     </div>
-    <div class="terminal-body">
-      <div class="t-line"><span class="t-prompt">→</span><span class="t-cmd">whoami</span></div>
-      <div class="t-out hi">mustafa@cloud-journey</div>
-      <div class="t-line" style="margin-top:10px"><span class="t-prompt">→</span><span class="t-cmd">cat current_focus.txt</span></div>
-      <div class="t-out">AWS Cloud Practitioner (in progress)</div>
-      <div class="t-out">Docker + Kubernetes</div>
-      <div class="t-out">CI/CD Pipelines</div>
-      <div class="t-line" style="margin-top:10px"><span class="t-prompt">→</span><span class="t-cmd">ls skills/</span></div>
-      <div class="t-out">aws/ docker/ kubernetes/ git/</div>
-      <div class="t-out">jenkins/ grafana/ linux/ cicd/</div>
-      <div class="t-line" style="margin-top:10px"><span class="t-prompt">→</span><span class="t-cmd">echo $status</span></div>
-      <div class="t-out hi">🟢 SEEKING_INTERNSHIP</div>
-      <div class="t-line" style="margin-top:10px">
-        <span class="t-prompt">→</span>
-        <span class="cursor-blink"></span>
+
+    <!-- Typewriter Terminal -->
+    <div class="hero-terminal">
+      <div class="terminal-bar">
+        <div class="t-dot red"></div>
+        <div class="t-dot yellow"></div>
+        <div class="t-dot green"></div>
+        <span class="terminal-title">vmusft53 ~ bash</span>
       </div>
+      <div class="terminal-body" id="tw-output"></div>
     </div>
-  </div>
+
+  </div><!-- end hero-right -->
+
+<script>
+(function(){
+  var el = document.getElementById('tw-output');
+  var lines = [
+    {t:'cmd', s:'whoami'},
+    {t:'hi',  s:'Mustafa an aspiring CLOUD FIELD'},
+    {t:'cmd', s:'cat current_focus.txt'},
+    {t:'out', s:'AWS Cloud Practitioner'},
+    {t:'out', s:'Docker + Kubernetes'},
+    {t:'cmd', s:'ls skills/'},
+    {t:'out', s:'aws/ docker/ kubernetes/'},
+    {t:'out', s:'jenkins/ grafana/ linux/'},
+    {t:'cmd', s:'echo $status'},
+    {t:'hi',  s:'🟢 SEEKING_INTERNSHIP'},
+  ];
+  var li=0, ci=0, cur=null;
+
+  function nextLine(){
+    if(li>=lines.length){ setTimeout(function(){ el.innerHTML=''; li=0; ci=0; nextLine(); },1800); return; }
+    var d=document.createElement('div');
+    if(lines[li].t==='cmd'){
+      d.className='t-line';
+      var p=document.createElement('span'); p.className='t-prompt'; p.textContent='→ '; d.appendChild(p);
+      var c=document.createElement('span'); c.className='t-cmd'; d.appendChild(c); cur=c;
+    } else {
+      d.className='t-out'+(lines[li].t==='hi'?' hi':''); cur=d;
+    }
+    el.appendChild(d);
+    typeChar();
+  }
+
+  function typeChar(){
+    if(ci<lines[li].s.length){
+      cur.textContent+=lines[li].s[ci++];
+      setTimeout(typeChar, lines[li].t==='cmd'?55:30);
+    } else {
+      li++; ci=0;
+      setTimeout(nextLine, lines[li-1].t==='cmd'?280:80);
+    }
+  }
+
+  setTimeout(nextLine,1400);
+})();
+</script>
 </section>
 
 <!-- TICKER -->
@@ -813,6 +946,11 @@
       I'm laser-focused on <strong>cloud infrastructure</strong>, container orchestration, and building
       automated pipelines because I'm eager to learn and build robust systems. I believe great engineers understand both the engine and the driver.
     </p>
+
+    <div class="about-quote">
+      <div class="hindi">“Aasmaan ko ek din chhoo ke aayenge, jo koi na kar saka woh kar dikhayenge”</div>
+      <div class="eng">𝑩𝒆 𝒀𝒐𝒖. 𝑩𝒆 𝑰𝒏𝒄𝒓𝒆𝒅𝒊𝒃𝒍𝒆!!</div>
+    </div>
     <div class="about-badges">
       <span class="badge active">☁️ Cloud Computing</span>
       <span class="badge active">🐳 Containerization</span>
@@ -1031,10 +1169,13 @@
       <div class="edu-content">
         <div class="edu-school">
           MIT World Peace University, Pune
-          <span class="edu-current">CURRENT</span>
+          <span class="edu-current">CURRENT · SEMESTER-6</span>
         </div>
         <div class="edu-degree">Bachelor of Technology — Core Computer Science</div>
-        <div class="edu-grade">Exploring Passion for Cloud & DevOps</div>
+        <div class="edu-grade" style="display: flex; gap: 12px; align-items: center;">
+          <span style="color: var(--cyan); font-weight: 600;">CGPA: 8.12</span>
+          <span>Exploring Passion for Cloud & DevOps</span>
+        </div>
       </div>
     </div>
     <div class="edu-item reveal">
@@ -1089,8 +1230,6 @@
 <!-- FOOTER -->
 <footer>
   <span>© 2026 Mustafa Murtaza Vakil · Vmusft53</span>
-  <span>Built with 💙 from Pune, India</span>
-  <span style="color:var(--green)">☁️ OPEN TO WORK</span>
 </footer>
 
 <script>
