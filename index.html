@@ -555,6 +555,7 @@
   .edu-school {
     font-family: 'Syne', sans-serif;
     font-size: 1.1rem; font-weight: 700; color: var(--text);
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
   }
   .edu-degree {
     font-size: 0.88rem; color: var(--muted); margin-top: 4px;
@@ -563,6 +564,12 @@
     font-family: 'Space Mono', monospace;
     font-size: 0.72rem; color: var(--amber);
     margin-top: 8px;
+  }
+  .edu-grade-flex {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .cgpa-badge {
+    color: var(--cyan); font-weight: 600;
   }
   .edu-current {
     font-family: 'Space Mono', monospace;
@@ -713,12 +720,13 @@
     #hero { flex-direction: column; padding: 100px 24px 60px; gap: 40px; }
     .hero-right { flex: none; width: 100%; align-items: center; }
     .hero-photo-frame { width: 100%; max-width: 360px; }
-    .hero-photo { width: 100%; height: 320px; }
+    .hero-photo { width: 100%; height: auto; aspect-ratio: 360 / 400; object-fit: cover; }
     .hero-terminal { width: 100%; max-width: 360px; }
     h1 { font-size: 3.2rem; line-height: 1.1; }
     .hero-tag { font-size: 0.8rem; }
     #about { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; }
     #skills, #certifications, #education, #contact { padding: 80px 24px; }
+    .edu-grade-flex { flex-direction: column; align-items: flex-start; gap: 4px; }
     footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
     .hero-stats { gap: 28px; flex-wrap: wrap; }
     .contact-links { flex-direction: column; align-items: center; }
@@ -1172,8 +1180,8 @@
           <span class="edu-current">CURRENT · SEMESTER-6</span>
         </div>
         <div class="edu-degree">Bachelor of Technology — Core Computer Science</div>
-        <div class="edu-grade" style="display: flex; gap: 12px; align-items: center;">
-          <span style="color: var(--cyan); font-weight: 600;">CGPA: 8.12</span>
+        <div class="edu-grade edu-grade-flex">
+          <span class="cgpa-badge">CGPA: 8.12</span>
           <span>Exploring Passion for Cloud & DevOps</span>
         </div>
       </div>
